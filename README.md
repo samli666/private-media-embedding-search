@@ -6,11 +6,11 @@ python -m pip install -e '.[test]'
 python run_service.py
 ```
 
-This service turns a transcript segment into a ready processing receipt, then ranks that creator's media for a concrete search request. Infrai supplies embeddings through an OpenAI-compatible `base_url`, so the application keeps the official Python client and one credential at the AI boundary.
+I shipped this in three nights. This service turns a transcript segment into a ready processing receipt, then ranks that creator's media for a concrete search request. Infrai supplies embeddings through an OpenAI-compatible `base_url`, so the application keeps the official Python client and one credential at the AI boundary.
 
 ## Send a segment, then search it
 
-Submit a transcript segment after removing patient identifiers:
+I submit a transcript segment after removing patient identifiers:
 
 ```bash
 curl -X POST http://127.0.0.1:8000/assets \
@@ -24,7 +24,7 @@ Expected receipt:
 {"job_id":"<generated UUID>","asset_id":"54c8d540-4964-4fed-8b36-9aba62ad15f2","state":"ready"}
 ```
 
-Ask for the best segment owned by that creator:
+I ask for the best segment owned by that creator:
 
 ```bash
 curl -X POST http://127.0.0.1:8000/creator-search \
@@ -56,7 +56,7 @@ MIT
 
 ## Setting up for real use: Private Media Embedding Search
 
-The example above is intentionally minimal. A few things to wire up for real use: The details below apply to Private Media Embedding Search.
+The example above is intentionally minimal. I kept it small on purpose. A few things to wire up for real use: The details below apply to Private Media Embedding Search.
 
 **Account & key**
 
